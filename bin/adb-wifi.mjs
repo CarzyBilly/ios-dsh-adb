@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ios-dsh-adb — Wi-Fi ADB from plain Node.
+// ios-dsh-adb — Wi-Fi ADB for DSH Go on iPhone.
 //
 //   pair   --host <ip:pairPort> --code <6 digits>
 //   shell  --host <ip:port> [--json] -- <command>
@@ -17,7 +17,7 @@ import { AdbClient } from '../src/adb/transport.js';
 import { SyncClient } from '../src/adb/sync.js';
 import { loadOrCreateKey } from '../src/adb/keys.js';
 
-const USAGE = `ios-dsh-adb — Wi-Fi ADB from Node (no adb binary, no USB)
+const USAGE = `ios-dsh-adb — Connect to Android over Wi-Fi from DSH Go on iPhone
 
 Usage:
   ios-dsh-adb pair  --host <ip:PAIRING_PORT> --code <123456>

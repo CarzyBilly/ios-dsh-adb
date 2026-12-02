@@ -1,7 +1,7 @@
 {
   "name": "ios-dsh-adb",
   "version": "0.1.0",
-  "description": "Wi-Fi ADB client and Agent Skill for iPhone, DSH Go, and Android TV. Run shell commands and transfer files without the adb binary.",
+  "description": "Use DSH Go on iPhone to connect to Android devices over Wi-Fi ADB. Includes an Agent Skill for shell commands and file transfers.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/CarzyBilly/ios-dsh-adb.git"
@@ -32,6 +32,7 @@
     "dsh-go",
     "wireless-debugging",
     "ios",
+    "iphone",
     "wifi",
     "sideload",
     "spake2",

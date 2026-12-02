@@ -1,15 +1,15 @@
 ---
 name: android-adb
-description: Use ios-dsh-adb to connect to an Android device, Xiaomi TV, or Android TV box over an authorized legacy TCP ADB connection. Use when asked to connect to a given IP over ADB, check the model or Android version, run ADB shell commands, transfer files, or install a specified APK. Includes DSH Go on iPhone. 适用于「用 ADB 连接 IP 为……的安卓设备」或「用 ADB 看一下小米电视」等请求。
+description: In DSH Go on iPhone, use ios-dsh-adb to connect over Wi-Fi to an Android device, Xiaomi TV, or Android TV box with an authorized legacy TCP ADB port. Use for ADB connections to a given IP, device info, shell commands, file transfers, or a specified APK install. 适用于在 iPhone 的 DSH Go 中要求「用 ADB 连接这个 IP」或「用 ios-dsh-adb 连接小米电视」。
 license: MIT
 ---
 
-# Android ADB over Wi-Fi
+# Wi-Fi ADB from DSH Go on iPhone
 
 ## Connect
 
 1. Use the device address named by the user. If they supply only an IP, try TCP port `5555`. Use their port when provided. Ask for the device IP if it is missing.
-2. Run the client on an engine that can reach the device's LAN and has Node.js 20 or later. In DSH Go, use the phone's local engine if the remote engine cannot reach the LAN. The first local network connection may prompt for permission on iOS.
+2. Run ios-dsh-adb in the DSH Go local engine on the iPhone, with Node.js 20 or later. If the chat is using a remote engine, ask the user to switch to the local engine. The iPhone and Android device need to be on the same Wi-Fi network. If iOS requests local network access for DSH Go, ask the user to allow it.
 3. Find the project root by looking for `bin/adb-wifi.mjs` in the workspace. Common locations are the workspace root, `ios-dsh-adb/`, and `ios-dsh-adb-main/`. If absent, fetch the [ios-dsh-adb repository](https://github.com/CarzyBilly/ios-dsh-adb) into a new directory in a persistent workspace. See **Get the client** below.
 4. For a connect-only request, run this read-only check from the project root, substituting the user's address:
 
@@ -21,7 +21,7 @@ license: MIT
 
 ## Get the client
 
-Use `git clone https://github.com/CarzyBilly/ios-dsh-adb.git` when Git is available, or extract the [GitHub ZIP](https://github.com/CarzyBilly/ios-dsh-adb/archive/refs/heads/main.zip). In a Node-only workspace, run these two commands from a writable directory:
+From the DSH Go local engine on the iPhone, use `git clone https://github.com/CarzyBilly/ios-dsh-adb.git` when Git is available, or extract the [GitHub ZIP](https://github.com/CarzyBilly/ios-dsh-adb/archive/refs/heads/main.zip). In a Node-only workspace, run these two commands from a writable directory:
 
 ```sh
 node -e 'fetch("https://raw.githubusercontent.com/CarzyBilly/ios-dsh-adb/main/tools/bootstrap.mjs").then(async res => { if (!res.ok) throw new Error("download failed: " + res.status); require("node:fs").writeFileSync("ios-dsh-adb-bootstrap.mjs", await res.text(), {flag: "wx"}); }).catch(error => { console.error(error.message); process.exitCode = 1; });'

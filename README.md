@@ -1,12 +1,24 @@
 # ios-dsh-adb
 
-**在 iPhone 的 DSH Go 中，通过 Wi-Fi 使用 ADB 连接安卓设备。** 适用于开放了传统 TCP ADB 的小米电视、Android TV、电视盒子和手机，附带供 DSH Go 和其他 Agent 使用的 [android-adb Skill](skills/android-adb/SKILL.md)。只需 Node.js，无需安装 `adb` 或通过电脑中转。
-
-```sh
-node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.model"
-```
+**在 iPhone 的 DSH Go 中运行 ios-dsh-adb，通过 Wi-Fi 使用 ADB 连接安卓设备。** DSH Go 的本机引擎直接运行这个项目，可连接开放了传统 TCP ADB 的小米电视、Android TV 盒子和安卓手机。全程在 iPhone 上完成，所需的 [android-adb Skill](skills/android-adb/SKILL.md) 随项目提供。
 
 [English](README.en.md)
+
+## 在 iPhone 的 DSH Go 中快速开始
+
+1. 在 iPhone 上打开 DSH Go，选择**本机引擎**，并确认它能运行 Node.js 20 或更新版本。让 iPhone 和安卓设备连到同一个 Wi-Fi 网络。若 iOS 提示访问本地网络，请允许。
+2. 在安卓设备上启用「ADB 调试」或「网络调试」，记下设备的 IP 和传统 TCP ADB 端口。许多电视和盒子使用 `5555`。
+3. 在 iPhone 的 DSH Go 对话里发送下列提示，把示例 IP 换成你的设备 IP。
+
+> 请在这台 iPhone 的 DSH Go 本机引擎中，把 https://github.com/CarzyBilly/ios-dsh-adb 下载到持久化工作区，并安装仓库中 `skills/android-adb` 的 Skill。用 ios-dsh-adb 通过 Wi-Fi 连接 IP 为 192.168.1.20 的安卓设备，告诉我设备型号和 Android 版本。
+
+如果电视弹出「允许 USB 调试吗」，请在电视上确认。只给 IP 时，Skill 默认尝试 `5555`。端口不同就连同 IP 一起告诉 DSH Go，如 `192.168.1.20:5556`。
+
+安装后，在 iPhone 的 DSH Go 对话里直接说：
+
+> 用 ios-dsh-adb 连接 IP 为 192.168.1.20 的安卓设备。
+
+也可以用 `/android-adb` 显式调用 Skill。手动安装时，把 [`skills/android-adb`](skills/android-adb) 整个目录复制到 DSH Go 本机引擎的 `~/.dsh/skills/`，设置了 `DSH_HOME` 时使用其下的 `skills/`。
 
 ## 项目起因
 
@@ -14,59 +26,14 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 感谢 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 的作者和贡献者，让我能直接在 iPhone 上运行这个工具。也感谢 [aerial-tv](https://github.com/pengchujin/aerial-tv) 的作者和贡献者，为 Android TV 做了一个干净、无广告的桌面。
 
-**目前所有真机测试都在 Android 8 以下的设备上完成。** 这个版本的日常连接走传统 TCP ADB。Android 11 及以上系统自带的「无线调试」主端口需要 STLS，目前暂不支持。若设备另有传统 TCP ADB 端口，可以使用那个端口，Android 8 及以上的兼容性待真机验证。 [AOSP 无线 ADB 架构](https://android.googlesource.com/platform/packages/modules/adb/+/HEAD/docs/dev/adb_wifi.md)
+## 在 DSH Go 本机环境里运行命令
 
-## 在 DSH Go 或其他 Agent 中使用
-
-首次使用，把 [`android-adb` Skill](skills/android-adb/SKILL.md) 和项目链接交给 Agent：
-
-> 请从 https://github.com/CarzyBilly/ios-dsh-adb 下载项目，加载并安装仓库里 `skills/android-adb` 的 Skill。然后用 ADB 连接 IP 为 192.168.1.20 的安卓设备，告诉我设备型号和 Android 版本。
-
-在 DSH Go 中，选择能访问设备所在局域网的引擎。如果使用手机本机引擎，首次访问局域网时按系统提示授权。项目代码放在可持久化的工作区。手动安装 Skill 时，将 `skills/android-adb` 整个目录复制到引擎的 `~/.dsh/skills/`（设置过 `DSH_HOME` 时用其下的 `skills/`），然后在对话中使用：
-
-> 用 ADB 连接 IP 为 192.168.1.20 的安卓设备。
-
-把示例 IP 换成你的设备 IP。知道调试端口时可直接说 `192.168.1.20:5555`，只给 IP 时 Skill 默认尝试 `5555`。默认连接检查只读取设备型号和版本。也可以在支持斜杠命令的 DSH Go 对话中用 `/android-adb` 显式调用。
-
-## 为什么 iOS 上只能走 Wi-Fi
-
-- **USB ADB 不可能**：iOS App 拿不到 USB host 接口。`ExternalAccessory` 需要 MFi 认证配件协议，系统的 `usbmuxd` 只服务 iOS 设备，不认安卓的 adbd。
-- **Wi-Fi ADB 可行**：本质是 App 主动发起的 TCP 连接，协议是纯软件的。iOS 第一次连接会弹一次"本地网络"权限。
-
-## 在 iPhone 上怎么跑
-
-需要 **Node ≥ 20**。三种方式：
-
-| 方式 | 说明 |
-|---|---|
-| **[DSH Go](https://github.com/ccch1mneyyy/dsh-Go)** | 使用带 Node.js 20 或更新版本的引擎，把仓库放进工作区即可 |
-| **iSH** | Alpine 容器，`apk add nodejs` 后就能跑（要 arm64 版本；模拟执行，慢但可用） |
-| **电脑** | 任何装 Node 的 Mac/Linux/Windows，和 `adb` 无关，纯 JS |
-
-> a-Shell、Pythonista 这类 App 没有 Node，跑不了。
-
-## 快速开始
-
-使用 GitHub 的 **Code → Download ZIP** 下载并解压项目，或运行 `git clone https://github.com/CarzyBilly/ios-dsh-adb.git`。进入解压或克隆得到的项目目录后执行下列命令。
-
-### 1. 打开设备的网络 ADB
-
-在安卓设备上启用「ADB 调试」或「网络调试」。开关名称因厂商而异。让运行 Node 的设备和安卓设备处在互通的局域网，记下安卓设备的 IP 和传统 TCP ADB 端口。许多电视和盒子的端口是 `5555`。
-
-### 2. 连接并运行命令
+如需手动操作，在 iPhone 的 DSH Go 本机引擎中进入下载好的 `ios-dsh-adb` 目录，再运行下列命令。示例中的本地文件也放在 DSH Go 工作区中。
 
 ```sh
 node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.model"
-```
-
-如果设备弹出「允许 USB 调试吗」，在安卓设备上确认。希望下次复用同一份密钥时，可以勾选「始终允许」。
-
-### 3. 传文件
-
-```sh
 node bin/adb-wifi.mjs push --host 192.168.1.20:5555 --local ./app.apk --remote /data/local/tmp/app.apk
 node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "pm install -r /data/local/tmp/app.apk"
-
 node bin/adb-wifi.mjs pull --host 192.168.1.20:5555 --remote /sdcard/DCIM/x.jpg --local ./x.jpg
 node bin/adb-wifi.mjs stat --host 192.168.1.20:5555 --remote /sdcard/x.jpg
 ```
@@ -74,6 +41,8 @@ node bin/adb-wifi.mjs stat --host 192.168.1.20:5555 --remote /sdcard/x.jpg
 所有命令都支持 `--json`。下载时请同时传 `--local`。设备支持 `shell_v2` 时，CLI 会返回远端命令的退出码。旧版 shell 的 JSON 输出中 `exit` 为 `null`。
 
 ## 能力
+
+**目前所有真机测试都在 Android 8 以下的设备上完成。** 这个版本的日常连接走传统 TCP ADB。Android 11 及以上系统自带的「无线调试」主端口需要 STLS，目前暂不支持。若设备另有传统 TCP ADB 端口，可以使用那个端口，Android 8 及以上的兼容性待真机验证。 [AOSP 无线 ADB 架构](https://android.googlesource.com/platform/packages/modules/adb/+/HEAD/docs/dev/adb_wifi.md)
 
 | 能力 | 状态 |
 |---|---|

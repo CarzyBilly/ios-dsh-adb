@@ -1,12 +1,24 @@
 # ios-dsh-adb
 
-**Use ADB over Wi-Fi from DSH Go on your iPhone.** A Node.js client for Xiaomi TVs, Android TV boxes, and other Android devices with a legacy TCP ADB port. It includes the [android-adb Agent Skill](skills/android-adb/SKILL.md) for DSH Go and other agents. It runs without the `adb` binary, USB, or a desktop relay.
-
-```sh
-node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.model"
-```
+**Open DSH Go on your iPhone and use ios-dsh-adb to connect to Android devices with ADB over Wi-Fi.** The project runs in DSH Go’s local engine on your iPhone and connects to Xiaomi TVs, Android TV boxes, and phones that expose a legacy TCP ADB port. It includes the [android-adb Skill](skills/android-adb/SKILL.md) for DSH Go.
 
 [中文说明](README.md)
+
+## Quick start in DSH Go on iPhone
+
+1. Open DSH Go on your iPhone and select its **local engine** with Node.js 20 or later. Connect the iPhone and Android device to the same Wi-Fi network. Grant local network access if iOS prompts you.
+2. Enable **ADB debugging** or **network debugging** on the Android device. Note its IP address and legacy TCP ADB port. Many TVs and TV boxes use `5555`.
+3. Paste the following into a DSH Go chat on your iPhone, replacing the example IP with your device’s address.
+
+> In DSH Go’s local engine on this iPhone, download https://github.com/CarzyBilly/ios-dsh-adb into a persistent workspace and install the Skill from `skills/android-adb`. Use ios-dsh-adb to connect over Wi-Fi to the Android device at 192.168.1.20 and tell me its model and Android version.
+
+Approve the debugging prompt on the Android device if it appears. The Skill tries `5555` when you supply only an IP address. If your device uses a different port, give DSH Go the full address, such as `192.168.1.20:5556`.
+
+After setup, say this in a DSH Go chat on your iPhone:
+
+> Use ios-dsh-adb to connect to the Android device at 192.168.1.20.
+
+You can also call the Skill directly with `/android-adb`. To install it manually, copy the [`skills/android-adb`](skills/android-adb) directory to `~/.dsh/skills/` in the DSH Go local engine, or to `$DSH_HOME/skills/` when configured.
 
 ## Why I built it
 
@@ -14,61 +26,22 @@ I wanted to replace the ad-filled launcher on a friend's Xiaomi TV and had no co
 
 Thanks to the authors and contributors of [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) for making it possible to run this tool directly on my iPhone, and to the authors and contributors of [aerial-tv](https://github.com/pengchujin/aerial-tv) for building a clean, ad-free Android TV launcher.
 
-**All hardware testing so far used devices running Android versions below 8.** This release connects to legacy TCP ADB. Android 11 and later require STLS on the system Wireless debugging connection port, which this release does not support. Devices that expose a separate legacy TCP ADB port can use that port. Compatibility on Android 8 and later still needs hardware testing. [AOSP ADB Wi-Fi architecture](https://android.googlesource.com/platform/packages/modules/adb/+/HEAD/docs/dev/adb_wifi.md)
+## Run commands in the DSH Go local engine
 
-## Use with DSH Go or another agent
+To run the client manually, open the downloaded `ios-dsh-adb` folder in the DSH Go local engine on your iPhone. Use workspace paths for local files.
 
-For first-time setup, give your agent the repository link and the [`android-adb` Skill](skills/android-adb/SKILL.md):
-
-> Download https://github.com/CarzyBilly/ios-dsh-adb and install the Skill from `skills/android-adb`. Connect to the Android device at 192.168.1.20 using ADB and tell me its model and Android version.
-
-In DSH Go, select an engine that can reach the device over the local network. If you use the phone's local engine, grant local network access when the OS prompts you. Keep the project in a persistent workspace. To install the Skill manually in DSH Go, copy the `skills/android-adb` directory to the engine's `~/.dsh/skills/` directory, or `$DSH_HOME/skills/` if configured. Then say:
-
-> Use ADB to connect to the Android device at 192.168.1.20.
-
-Replace the example IP with your device's address. Include the port if you know it. The Skill tries `5555` when you supply only an IP. Its default connection check reads the device model and Android version. In DSH Go conversations with slash commands, you can also invoke it with `/android-adb`.
-
-## Why Wi-Fi is the only option on iOS
-
-- **USB ADB is impossible.** iOS apps get no USB host access: `ExternalAccessory` needs an MFi-certified accessory protocol, and the system `usbmuxd` only speaks to iOS devices, not to Android's adbd.
-- **Wi-Fi ADB works.** It is an ordinary outbound TCP connection initiated by the app, and the protocol is pure software. iOS asks for Local Network permission once.
-
-## Running it on an iPhone
-
-Requires **Node >= 20**. Three options:
-
-| Option | Notes |
-|---|---|
-| **[DSH Go](https://github.com/ccch1mneyyy/dsh-Go)** | Put the repository in the workspace of an engine running Node.js 20 or later |
-| **iSH** | Alpine container: `apk add nodejs`. Emulated, slow but functional (arm64 build) |
-| **A computer** | Any macOS/Linux/Windows machine with Node. Nothing here depends on `adb` |
-
-> Apps like a-Shell or Pythonista have no Node runtime and cannot run this.
-
-## Quick start
-
-Download and extract the ZIP from GitHub under **Code → Download ZIP**, or run `git clone https://github.com/CarzyBilly/ios-dsh-adb.git`. Run these commands from the project directory.
-
-1. Enable **ADB debugging** or **network debugging** on the target device. Note the device IP and legacy TCP ADB port. Many TVs and TV boxes use `5555`. The Node.js runtime needs network access to the device.
-2. Connect and run a command:
-
-   ```sh
-   node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.model"
-   ```
-
-   If the device shows an “Allow USB debugging?” prompt, approve it on the device. You can select “Always allow” to keep using the same key on later connections.
-
-3. Transfer files:
-
-   ```sh
-   node bin/adb-wifi.mjs push --host 192.168.1.20:5555 --local ./app.apk --remote /data/local/tmp/app.apk
-   node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "pm install -r /data/local/tmp/app.apk"
-   node bin/adb-wifi.mjs pull --host 192.168.1.20:5555 --remote /sdcard/x.jpg --local ./x.jpg
-   ```
+```sh
+node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.model"
+node bin/adb-wifi.mjs push --host 192.168.1.20:5555 --local ./app.apk --remote /data/local/tmp/app.apk
+node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "pm install -r /data/local/tmp/app.apk"
+node bin/adb-wifi.mjs pull --host 192.168.1.20:5555 --remote /sdcard/x.jpg --local ./x.jpg
+```
 
 Every command accepts `--json`. Pass `--local` when downloading with JSON output. The CLI returns the remote command's exit status when the device advertises `shell_v2`. JSON output from legacy shell sessions has `exit: null`.
 
 ## Status
+
+**All hardware testing so far used devices running Android versions below 8.** This release connects to legacy TCP ADB. Android 11 and later require STLS on the system Wireless debugging connection port, which this release does not support. Devices that expose a separate legacy TCP ADB port can use that port. Compatibility on Android 8 and later still needs hardware testing. [AOSP ADB Wi-Fi architecture](https://android.googlesource.com/platform/packages/modules/adb/+/HEAD/docs/dev/adb_wifi.md)
 
 | Feature | State |
 |---|---|

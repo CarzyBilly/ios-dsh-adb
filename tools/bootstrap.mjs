@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Install ios-dsh-adb into a new directory from GitHub or a local archive.
+// Install ios-dsh-adb in the DSH Go local engine on iPhone.
 //
 //   node bootstrap.mjs                      # uses the repository field in package.json
 //   node bootstrap.mjs --repo owner/name    # explicit
@@ -124,7 +124,7 @@ async function main() {
     console.log('');
     console.log('Skill file:');
     console.log(`  ${skillSource}`);
-    console.log('For DSH Go, copy this directory into the engine\'s ~/.dsh/skills/.');
+    console.log('In DSH Go on your iPhone, copy this directory into the local engine\'s ~/.dsh/skills/.');
   }
 }
 
