@@ -10,7 +10,7 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 ## 项目起因
 
-在朋友家，我看到他的小米电视上广告很多，就想给它换个干净的桌面。那天手边只有苹果设备，没有电脑可用，我就写了 dsh-adb。我在 iPhone 上打开 DSH Go，在它的本机环境里运行 dsh-adb，通过 Wi-Fi 连上电视，最终让 Aerial 在电视上跑了起来。
+朋友家的小米电视广告太多，我想换个桌面，手边又没电脑，就写了 dsh-adb。我用 iPhone 上的 DSH Go 运行它，通过 Wi-Fi 连上电视，成功跑起了 Aerial。
 
 感谢 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 的作者和贡献者，让我能直接在 iPhone 上运行这个工具。也感谢 [aerial-tv](https://github.com/pengchujin/aerial-tv) 的作者和贡献者，为 Android TV 做了一个干净、无广告的桌面。
 

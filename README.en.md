@@ -10,7 +10,7 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 ## Why I built it
 
-When I was at a friend's place, I noticed how many ads his Xiaomi TV showed and wanted to give it a cleaner home screen. I only had Apple devices with me and no computer, so I wrote dsh-adb. I ran it in DSH Go's local environment on my iPhone, connected to the TV over Wi-Fi, and got Aerial running on the TV.
+I wanted to replace the ad-filled launcher on a friend's Xiaomi TV and had no computer handy, so I wrote dsh-adb. I ran it in DSH Go on my iPhone, connected to the TV over Wi-Fi, and got Aerial running.
 
 Thanks to the authors and contributors of [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) for making it possible to run this tool directly on my iPhone, and to the authors and contributors of [aerial-tv](https://github.com/pengchujin/aerial-tv) for building a clean, ad-free Android TV launcher.
 
