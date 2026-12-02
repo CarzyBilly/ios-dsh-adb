@@ -10,7 +10,9 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 ## Why I built it
 
-A friend's Xiaomi TV showed a lot of ads, and I wanted to give it a cleaner home screen. I only had Apple devices with me, so I built this Wi-Fi ADB client and used it to get Aerial running on the TV. Thanks to the authors and contributors of [aerial-tv](https://github.com/pengchujin/aerial-tv) for building an ad-free Android TV launcher.
+When I was at a friend's place, I noticed how many ads his Xiaomi TV showed and wanted to give it a cleaner home screen. I only had Apple devices with me and no computer, so I wrote dsh-adb. I ran it in DSH Go's local environment on my iPhone, connected to the TV over Wi-Fi, and got Aerial running on the TV.
+
+Thanks to the authors and contributors of [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) for making it possible to run this tool directly on my iPhone, and to the authors and contributors of [aerial-tv](https://github.com/pengchujin/aerial-tv) for building a clean, ad-free Android TV launcher.
 
 **All hardware testing so far used devices running Android versions below 8.** This release connects to legacy TCP ADB. Android 11 and later require STLS on the system Wireless debugging connection port, which this release does not support. Devices that expose a separate legacy TCP ADB port can use that port. Compatibility on Android 8 and later still needs hardware testing. [AOSP ADB Wi-Fi architecture](https://android.googlesource.com/platform/packages/modules/adb/+/HEAD/docs/dev/adb_wifi.md)
 

@@ -10,7 +10,9 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 ## 项目起因
 
-我在朋友家看到他的小米电视广告很多，想给电视换个干净的桌面。当时身边只有苹果设备，手头没有电脑，于是写了这个 Wi-Fi ADB 客户端，最后成功在电视上运行了 Aerial。感谢 [aerial-tv](https://github.com/pengchujin/aerial-tv) 的作者和贡献者做出这个无广告的 Android TV 桌面。
+在朋友家，我看到他的小米电视上广告很多，就想给它换个干净的桌面。那天手边只有苹果设备，没有电脑可用，我就写了 dsh-adb。我在 iPhone 上打开 DSH Go，在它的本机环境里运行 dsh-adb，通过 Wi-Fi 连上电视，最终让 Aerial 在电视上跑了起来。
+
+感谢 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 的作者和贡献者，让我能直接在 iPhone 上运行这个工具。也感谢 [aerial-tv](https://github.com/pengchujin/aerial-tv) 的作者和贡献者，为 Android TV 做了一个干净、无广告的桌面。
 
 **目前所有真机测试都在 Android 8 以下的设备上完成。** 这个版本的日常连接走传统 TCP ADB。Android 11 及以上系统自带的「无线调试」主端口需要 STLS，目前暂不支持。若设备另有传统 TCP ADB 端口，可以使用那个端口，Android 8 及以上的兼容性待真机验证。 [AOSP 无线 ADB 架构](https://android.googlesource.com/platform/packages/modules/adb/+/HEAD/docs/dev/adb_wifi.md)
 
