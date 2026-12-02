@@ -1,4 +1,4 @@
-# dsh-adb
+# ios-dsh-adb
 
 **ADB over Wi-Fi from an iPhone.** A Node.js client for Xiaomi TVs, Android TV boxes, and other Android devices with a legacy TCP ADB port. It includes the [android-adb Agent Skill](skills/android-adb/SKILL.md) for DSH Go and other agents. It runs without the `adb` binary, USB, or a desktop relay.
 
@@ -10,7 +10,7 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 ## Why I built it
 
-I wanted to replace the ad-filled launcher on a friend's Xiaomi TV and had no computer handy, so I wrote dsh-adb. I ran it in DSH Go on my iPhone, connected to the TV over Wi-Fi, and got Aerial running.
+I wanted to replace the ad-filled launcher on a friend's Xiaomi TV and had no computer handy, so I wrote ios-dsh-adb. I ran it in DSH Go on my iPhone, connected to the TV over Wi-Fi, and got Aerial running.
 
 Thanks to the authors and contributors of [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) for making it possible to run this tool directly on my iPhone, and to the authors and contributors of [aerial-tv](https://github.com/pengchujin/aerial-tv) for building a clean, ad-free Android TV launcher.
 
@@ -20,7 +20,7 @@ Thanks to the authors and contributors of [DSH Go](https://github.com/ccch1mneyy
 
 For first-time setup, give your agent the repository link and the [`android-adb` Skill](skills/android-adb/SKILL.md):
 
-> Download https://github.com/CarzyBilly/dsh-adb and install the Skill from `skills/android-adb`. Connect to the Android device at 192.168.1.20 using ADB and tell me its model and Android version.
+> Download https://github.com/CarzyBilly/ios-dsh-adb and install the Skill from `skills/android-adb`. Connect to the Android device at 192.168.1.20 using ADB and tell me its model and Android version.
 
 In DSH Go, select an engine that can reach the device over the local network. If you use the phone's local engine, grant local network access when the OS prompts you. Keep the project in a persistent workspace. To install the Skill manually in DSH Go, copy the `skills/android-adb` directory to the engine's `~/.dsh/skills/` directory, or `$DSH_HOME/skills/` if configured. Then say:
 
@@ -47,7 +47,7 @@ Requires **Node >= 20**. Three options:
 
 ## Quick start
 
-Download and extract the ZIP from GitHub under **Code → Download ZIP**, or run `git clone https://github.com/CarzyBilly/dsh-adb.git`. Run these commands from the project directory.
+Download and extract the ZIP from GitHub under **Code → Download ZIP**, or run `git clone https://github.com/CarzyBilly/ios-dsh-adb.git`. Run these commands from the project directory.
 
 1. Enable **ADB debugging** or **network debugging** on the target device. Note the device IP and legacy TCP ADB port. Many TVs and TV boxes use `5555`. The Node.js runtime needs network access to the device.
 2. Connect and run a command:

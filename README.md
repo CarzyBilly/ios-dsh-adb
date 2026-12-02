@@ -1,4 +1,4 @@
-# dsh-adb
+# ios-dsh-adb
 
 **在 iPhone 上通过 Wi-Fi 用 ADB 连接安卓设备。** 适用于开放了传统 TCP ADB 的小米电视、Android TV、电视盒子和手机，附带供 DSH Go 和其他 Agent 使用的 [android-adb Skill](skills/android-adb/SKILL.md)。只需 Node.js，无需安装 `adb` 或通过电脑中转。
 
@@ -10,7 +10,7 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 ## 项目起因
 
-朋友家的小米电视广告太多，我想换个桌面，手边又没电脑，就写了 dsh-adb。我用 iPhone 上的 DSH Go 运行它，通过 Wi-Fi 连上电视，成功跑起了 Aerial。
+朋友家的小米电视广告太多，我想换个桌面，手边又没电脑，就写了 ios-dsh-adb。我用 iPhone 上的 DSH Go 运行它，通过 Wi-Fi 连上电视，成功跑起了 Aerial。
 
 感谢 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 的作者和贡献者，让我能直接在 iPhone 上运行这个工具。也感谢 [aerial-tv](https://github.com/pengchujin/aerial-tv) 的作者和贡献者，为 Android TV 做了一个干净、无广告的桌面。
 
@@ -20,7 +20,7 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 首次使用，把 [`android-adb` Skill](skills/android-adb/SKILL.md) 和项目链接交给 Agent：
 
-> 请从 https://github.com/CarzyBilly/dsh-adb 下载项目，加载并安装仓库里 `skills/android-adb` 的 Skill。然后用 ADB 连接 IP 为 192.168.1.20 的安卓设备，告诉我设备型号和 Android 版本。
+> 请从 https://github.com/CarzyBilly/ios-dsh-adb 下载项目，加载并安装仓库里 `skills/android-adb` 的 Skill。然后用 ADB 连接 IP 为 192.168.1.20 的安卓设备，告诉我设备型号和 Android 版本。
 
 在 DSH Go 中，选择能访问设备所在局域网的引擎。如果使用手机本机引擎，首次访问局域网时按系统提示授权。项目代码放在可持久化的工作区。手动安装 Skill 时，将 `skills/android-adb` 整个目录复制到引擎的 `~/.dsh/skills/`（设置过 `DSH_HOME` 时用其下的 `skills/`），然后在对话中使用：
 
@@ -47,7 +47,7 @@ node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.mode
 
 ## 快速开始
 
-使用 GitHub 的 **Code → Download ZIP** 下载并解压项目，或运行 `git clone https://github.com/CarzyBilly/dsh-adb.git`。进入解压或克隆得到的项目目录后执行下列命令。
+使用 GitHub 的 **Code → Download ZIP** 下载并解压项目，或运行 `git clone https://github.com/CarzyBilly/ios-dsh-adb.git`。进入解压或克隆得到的项目目录后执行下列命令。
 
 ### 1. 打开设备的网络 ADB
 

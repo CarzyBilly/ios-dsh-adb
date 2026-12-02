@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// dsh-adb — Wi-Fi ADB from plain Node.
+// ios-dsh-adb — Wi-Fi ADB from plain Node.
 //
 //   pair   --host <ip:pairPort> --code <6 digits>
 //   shell  --host <ip:port> [--json] -- <command>
@@ -17,14 +17,14 @@ import { AdbClient } from '../src/adb/transport.js';
 import { SyncClient } from '../src/adb/sync.js';
 import { loadOrCreateKey } from '../src/adb/keys.js';
 
-const USAGE = `dsh-adb — Wi-Fi ADB from Node (no adb binary, no USB)
+const USAGE = `ios-dsh-adb — Wi-Fi ADB from Node (no adb binary, no USB)
 
 Usage:
-  dsh-adb pair  --host <ip:PAIRING_PORT> --code <123456>
-  dsh-adb shell --host <ip:PORT> [--json] -- <command>
-  dsh-adb push  --host <ip:PORT> --local <file> --remote <path> [--mode 644]
-  dsh-adb pull  --host <ip:PORT> --remote <path> [--local <file>]
-  dsh-adb stat  --host <ip:PORT> --remote <path>
+  ios-dsh-adb pair  --host <ip:PAIRING_PORT> --code <123456>
+  ios-dsh-adb shell --host <ip:PORT> [--json] -- <command>
+  ios-dsh-adb push  --host <ip:PORT> --local <file> --remote <path> [--mode 644]
+  ios-dsh-adb pull  --host <ip:PORT> --remote <path> [--local <file>]
+  ios-dsh-adb stat  --host <ip:PORT> --remote <path>
 
 Options:
   --host <ip:port>   device address (required)
@@ -198,10 +198,10 @@ if (invokedDirectly) {
     .then((code) => process.exit(code ?? 0))
     .catch((err) => {
       if (err instanceof UsageError) {
-        process.stderr.write(`dsh-adb: ${err.message}\n\n${USAGE}`);
+        process.stderr.write(`ios-dsh-adb: ${err.message}\n\n${USAGE}`);
         process.exit(2);
       }
-      process.stderr.write(`dsh-adb: ${err.message}\n`);
+      process.stderr.write(`ios-dsh-adb: ${err.message}\n`);
       process.exit(1);
     });
 }

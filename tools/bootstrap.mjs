@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Install dsh-adb into a new directory from GitHub or a local archive.
+// Install ios-dsh-adb into a new directory from GitHub or a local archive.
 //
 //   node bootstrap.mjs                      # uses the repository field in package.json
 //   node bootstrap.mjs --repo owner/name    # explicit
 //   node bootstrap.mjs --from ./x.tar.gz    # offline: install from a local archive
-//   node bootstrap.mjs --dir ./dsh-adb      # install location (default: ./dsh-adb)
+//   node bootstrap.mjs --dir ./ios-dsh-adb      # install location (default: ./ios-dsh-adb)
 //
 // Downloads the repository tarball, extracts it with a built-in tar reader (the
 // iOS runtime has no child_process, so no system tar), then self-checks by
@@ -77,7 +77,7 @@ async function selfCheck(dir) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const target = path.resolve(args.dir ?? 'dsh-adb');
+  const target = path.resolve(args.dir ?? 'ios-dsh-adb');
   const repo = args.repo ?? repoFromPackageJson();
   if (fs.existsSync(target)) throw new Error(`install directory already exists: ${target}`);
 
@@ -89,7 +89,7 @@ async function main() {
     if (!repo) throw new Error('no repository configured; pass --repo owner/name');
     const url = `https://codeload.github.com/${repo}/tar.gz/refs/heads/main`;
     console.log(`downloading ${url}`);
-    const res = await fetch(url, { headers: { 'user-agent': 'dsh-adb-bootstrap' } });
+    const res = await fetch(url, { headers: { 'user-agent': 'ios-dsh-adb-bootstrap' } });
     if (!res.ok) throw new Error(`download failed: HTTP ${res.status}`);
     archive = gunzipSync(Buffer.from(await res.arrayBuffer()));
   }

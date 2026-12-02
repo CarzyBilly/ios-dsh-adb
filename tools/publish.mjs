@@ -60,7 +60,7 @@ function makeClient(token) {
         authorization: `Bearer ${token}`,
         accept: 'application/vnd.github+json',
         'x-github-api-version': '2022-11-28',
-        'user-agent': 'dsh-adb-publish',
+        'user-agent': 'ios-dsh-adb-publish',
         ...(body ? { 'content-type': 'application/json' } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
@@ -147,7 +147,7 @@ async function main() {
   // 4. Tree, commit, ref.
   const treeRes = await api('POST', `/repos/${owner}/${repo}/git/trees`, { tree });
   const commit = await api('POST', `/repos/${owner}/${repo}/git/commits`, {
-    message: 'dsh-adb: Wi-Fi ADB client in pure Node\n\nPairing (TLS 1.3 + SPAKE2), shell with exit codes, and sync-based file transfer.\nVerified on a Mi Box 4 running Android 6.0.1.',
+    message: 'ios-dsh-adb: Wi-Fi ADB client in pure Node\n\nPairing (TLS 1.3 + SPAKE2), shell with exit codes, and sync-based file transfer.\nVerified on a Mi Box 4 running Android 6.0.1.',
     tree: treeRes.sha,
     ...(parentSha ? { parents: [parentSha] } : {}),
   });

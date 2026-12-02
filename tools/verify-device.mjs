@@ -35,7 +35,7 @@ for (const c of ['getprop ro.product.model', 'getprop ro.build.version.release',
 }
 
 const sync = await SyncClient.open(client);
-const small = Buffer.from('hello from dsh-adb\n');
+const small = Buffer.from('hello from ios-dsh-adb\n');
 const big = randomBytes(100 * 1024);
 fs.writeFileSync('big.bin', big);
 for (const [name, data] of [['small', small], ['big(100KB)', big]]) {

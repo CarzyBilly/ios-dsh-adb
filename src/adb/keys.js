@@ -36,7 +36,7 @@ export function loadOrCreateKey({ dir = defaultKeyDir(), userHost } = {}) {
   let identity = userHost;
   if (!identity) {
     // os.userInfo() throws in some sandboxed runtimes (iOS app containers).
-    let user = 'dsh-adb';
+    let user = 'ios-dsh-adb';
     try { user = os.userInfo().username; } catch { /* keep the fallback */ }
     identity = `${user}@${os.hostname() || 'localhost'}`;
   }
