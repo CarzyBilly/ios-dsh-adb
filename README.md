@@ -1,6 +1,6 @@
 # ios-dsh-adb
 
-**在 iPhone 上通过 Wi-Fi 用 ADB 连接安卓设备。** 适用于开放了传统 TCP ADB 的小米电视、Android TV、电视盒子和手机，附带供 DSH Go 和其他 Agent 使用的 [android-adb Skill](skills/android-adb/SKILL.md)。只需 Node.js，无需安装 `adb` 或通过电脑中转。
+**在 iPhone 的 DSH Go 中，通过 Wi-Fi 使用 ADB 连接安卓设备。** 适用于开放了传统 TCP ADB 的小米电视、Android TV、电视盒子和手机，附带供 DSH Go 和其他 Agent 使用的 [android-adb Skill](skills/android-adb/SKILL.md)。只需 Node.js，无需安装 `adb` 或通过电脑中转。
 
 ```sh
 node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.model"

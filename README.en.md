@@ -1,6 +1,6 @@
 # ios-dsh-adb
 
-**ADB over Wi-Fi from an iPhone.** A Node.js client for Xiaomi TVs, Android TV boxes, and other Android devices with a legacy TCP ADB port. It includes the [android-adb Agent Skill](skills/android-adb/SKILL.md) for DSH Go and other agents. It runs without the `adb` binary, USB, or a desktop relay.
+**Use ADB over Wi-Fi from DSH Go on your iPhone.** A Node.js client for Xiaomi TVs, Android TV boxes, and other Android devices with a legacy TCP ADB port. It includes the [android-adb Agent Skill](skills/android-adb/SKILL.md) for DSH Go and other agents. It runs without the `adb` binary, USB, or a desktop relay.
 
 ```sh
 node bin/adb-wifi.mjs shell --host 192.168.1.20:5555 -- "getprop ro.product.model"
