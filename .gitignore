@@ -1,0 +1,11 @@
+# Keys: one per machine, created on first run. Never commit them — a leaked key
+# is a permanently authorised ADB client until you revoke it on the device.
+adbkeys/
+*.pem
+
+# Local test / debug output
+.cli-test-*/
+*.log
+big.bin
+device-report.txt
+.DS_Store

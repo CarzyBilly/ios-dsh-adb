@@ -1,0 +1,43 @@
+{
+  "name": "dsh-adb",
+  "version": "0.1.0",
+  "description": "Wi-Fi ADB client and Agent Skill for iPhone, DSH Go, and Android TV. Run shell commands and transfer files without the adb binary.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarzyBilly/dsh-adb.git"
+  },
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "dsh-adb": "bin/adb-wifi.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node test/ed25519.test.mjs && node test/spake2.test.mjs && node test/crypto.test.mjs && node test/transport.test.mjs && node test/pairing.test.mjs && node test/cli.test.mjs",
+    "check-device": "node tools/verify-device.mjs"
+  },
+  "keywords": [
+    "adb",
+    "android",
+    "android-tv",
+    "agent-skills",
+    "dsh-go",
+    "wireless-debugging",
+    "ios",
+    "wifi",
+    "sideload",
+    "spake2",
+    "nodejs"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

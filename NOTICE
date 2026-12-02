@@ -1,0 +1,35 @@
+# Attribution
+
+This project is an independent re-implementation of Android's ADB protocols in
+JavaScript. It contains no code copied from AOSP or BoringSSL, but it was
+written against their sources, and two things are derived directly from them.
+
+## Android Debug Bridge (AOSP)
+
+Protocol constants and behaviour were taken from
+`platform/packages/modules/adb` and `platform/system/core`:
+
+- packet layout, command ids, AUTH flow, `shell_v2` and the `sync:` service
+  (`file_sync_protocol.h`);
+- the Android RSA public key encoding (524 bytes, little endian) from
+  `libcrypto_utils/android_pubkey.cpp`;
+- the pairing protocol from `pairing_connection/` and `pairing_auth/`
+  (TLS exporter + SPAKE2 + AES-128-GCM), including the exact HKDF info string
+  and the 8-byte length-prefixed hash transcript.
+
+Those sources are licensed under the Apache License 2.0,
+<https://www.apache.org/licenses/LICENSE-2.0>.
+
+## BoringSSL
+
+`src/crypto/spake2.js` re-implements `crypto/curve25519/spake25519.cc`,
+including the M and N group elements (published as coordinates and encodings in
+that file's comments) and the "password scalar hack" that clears the three low
+bits. BoringSSL is licensed under the OpenSSL License / SSLeay License; the
+constant values themselves are facts of the protocol.
+
+## Android's RSA fingerprint
+
+The fingerprint shown in the device's "Allow USB debugging?" dialog is the MD5
+of the same 524-byte public key blob. `tools/authcheck.mjs` and the README use
+it to confirm that the key on the phone is the one held locally.
