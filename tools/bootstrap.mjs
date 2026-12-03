@@ -119,7 +119,7 @@ async function main() {
   console.log(`installed ${repo ?? 'archive'} -> ${target}`);
   console.log('self-check: SPAKE2 agreement OK, CLI present');
 
-  const skillSource = path.join(target, 'skills', 'android-adb');
+  const skillSource = path.join(target, 'android-adb');
   if (fs.existsSync(skillSource)) {
     console.log('');
     console.log('Skill file:');

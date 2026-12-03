@@ -1,16 +1,27 @@
-# ios-dsh-adb
+# ios-dsh-adb：在 iPhone 上用 Wi-Fi ADB 连安卓设备
 
-**在 iPhone 的 DSH Go 中运行 ios-dsh-adb，通过 Wi-Fi 使用 ADB 连接安卓设备。** DSH Go 的本机引擎直接运行这个项目，可连接开放了传统 TCP ADB 的小米电视、Android TV 盒子和安卓手机。全程在 iPhone 上完成，所需的 [android-adb Skill](skills/android-adb/SKILL.md) 随项目提供。
+**没有电脑、没有数据线、不装 `adb` 二进制**，在 iPhone 的 [DSH Go](https://github.com/ccch1mneyyy/dsh-Go) 里通过 Wi-Fi ADB 连接安卓设备：小米电视、Android TV 盒子、安卓手机。跑 shell、装 APK、拉文件、截图，全程在手机上完成。
+
+典型用途：
+
+- 给电视/盒子**换桌面**，比如装上无广告的 [Aerial](https://github.com/pengchujin/aerial-tv)
+- 把手上的 **APK 装到电视或手机**（`pm install`）
+- 从设备**拉文件**（截图、录屏、日志），或**推文件**过去
+- 跑 `getprop` / `wm size` / `dumpsys` / `logcat` 这类诊断命令
+
+本项目只支持 Wi-Fi，不支持 USB ADB。传统 TCP ADB 不加密，请只在可信局域网内使用，用完关闭网络调试。
+
+> 项目自带 [android-adb Skill](android-adb/SKILL.md)：装好后直接对 DSH Go 说「用 ios-dsh-adb 连接 IP 为 192.168.1.20 的安卓设备」，不用记命令。
 
 [English](README.en.md)
 
-## 在 iPhone 的 DSH Go 中快速开始
+## 快速开始（DSH Go 本机引擎）
 
 1. 在 iPhone 上打开 DSH Go，选择**本机引擎**，并确认它能运行 Node.js 20 或更新版本。让 iPhone 和安卓设备连到同一个 Wi-Fi 网络。若 iOS 提示访问本地网络，请允许。
 2. 在安卓设备上启用「ADB 调试」或「网络调试」，记下设备的 IP 和传统 TCP ADB 端口。许多电视和盒子使用 `5555`。
 3. 在 iPhone 的 DSH Go 对话里发送下列提示，把示例 IP 换成你的设备 IP。
 
-> 请在这台 iPhone 的 DSH Go 本机引擎中，把 https://github.com/CarzyBilly/ios-dsh-adb 下载到持久化工作区，并安装仓库中 `skills/android-adb` 的 Skill。用 ios-dsh-adb 通过 Wi-Fi 连接 IP 为 192.168.1.20 的安卓设备，告诉我设备型号和 Android 版本。
+> 请在这台 iPhone 的 DSH Go 本机引擎中，把 https://github.com/CarzyBilly/ios-dsh-adb 下载到持久化工作区，并安装仓库中 `android-adb` 的 Skill。用 ios-dsh-adb 通过 Wi-Fi 连接 IP 为 192.168.1.20 的安卓设备，告诉我设备型号和 Android 版本。
 
 如果电视弹出「允许 USB 调试吗」，请在电视上确认。只给 IP 时，Skill 默认尝试 `5555`。端口不同就连同 IP 一起告诉 DSH Go，如 `192.168.1.20:5556`。
 
@@ -18,7 +29,7 @@
 
 > 用 ios-dsh-adb 连接 IP 为 192.168.1.20 的安卓设备。
 
-也可以用 `/android-adb` 显式调用 Skill。手动安装时，把 [`skills/android-adb`](skills/android-adb) 整个目录复制到 DSH Go 本机引擎的 `~/.dsh/skills/`，设置了 `DSH_HOME` 时使用其下的 `skills/`。
+也可以用 `/android-adb` 显式调用 Skill。手动安装时，把 [`android-adb`](android-adb) 整个目录复制到 DSH Go 本机引擎的 `~/.dsh/skills/`，设置了 `DSH_HOME` 时使用其下的 `skills/`。
 
 ## 项目起因
 
@@ -53,6 +64,10 @@ node bin/adb-wifi.mjs stat --host 192.168.1.20:5555 --remote /sdcard/x.jpg
 | 多设备、端口记忆、mDNS 发现 | ❌ 没做，端口要手填 |
 | STLS（ADB 传输加密） | ❌ 没做 |
 
+## 这个项目和其他 ADB 实现的区别
+
+常见的 ADB 库（如 [adbkit](https://github.com/DeviceFarmer/adbkit)）连接的是 `adb server`，通常监听 5037。本项目由 DSH Go 的 Node.js 本机引擎直接连接安卓设备开放的传统 TCP ADB 端口，不需要另开服务器，也不需要安装 npm 依赖。它专注于命令执行和文件传输，不支持多设备、端口转发或投屏。
+
 ## 踩过的坑
 
 这些都是真机跑出来才发现的，写给下一个实现的人：
@@ -65,7 +80,7 @@ node bin/adb-wifi.mjs stat --host 192.168.1.20:5555 --remote /sdcard/x.jpg
 
 第 5 条最坑：它看起来"能连上"，只是每次都要人工点一下，很容易被误判成"没勾一律允许"。
 
-## 和 adb 的差异
+## 和 adb 命令行的差异
 
 - 没有 `-r`/多设备/`adb devices`，一个进程连一台。
 - `pull` 会把整个文件读进内存（原型取舍），超大文件注意。
@@ -79,7 +94,7 @@ bin/adb-wifi.mjs     CLI
 src/adb/             帧编解码、AUTH、shell、sync、密钥
 src/crypto/          ed25519、SPAKE2、AES-128-GCM、X.509、Android 公钥格式
 src/pair/pairing.js  无线配对（TLS 1.3 + exporter + SPAKE2）
-skills/android-adb/ Agent Skill
+android-adb/ Agent Skill
 tools/               探端口、AUTH 帧诊断、一键验收
 test/                离线测试
 ```
@@ -99,6 +114,10 @@ for f in test/*.test.mjs; do node "$f" || exit 1; done
 ```sh
 node tools/verify-device.mjs 192.168.1.20 5555
 ```
+
+## 关键词
+
+iPhone 连安卓、iPhone 上跑 adb、iOS ADB、无线 ADB、Wi-Fi ADB、免电脑装 APK 到电视、小米电视装第三方桌面、Android TV 调试、adb 替代、DSH Go 本机引擎。
 
 ## 致谢与许可
 

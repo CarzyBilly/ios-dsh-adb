@@ -14,7 +14,7 @@
   "files": [
     "bin",
     "src",
-    "skills",
+    "android-adb",
     "README.md",
     "README.en.md",
     "LICENSE",
